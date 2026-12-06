@@ -1,7 +1,113 @@
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { Mail, Linkedin, ChevronRight, Briefcase, GraduationCap, Server, Award, Camera } from 'lucide-react';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { ArrowRight, ArrowUpRight, Camera, Check, Linkedin, Mail, MapPin, Menu } from 'lucide-react';
 import Photography from './Photography';
+import Marquee from './components/Marquee';
+
+const R2 = 'https://pub-cd4885d7b9da423ebd7a649671c5cd43.r2.dev';
+
+const PHOTOS = {
+  cover: `${R2}/mural-red-08.jpg`,
+  braids: `${R2}/braids-closeup.jpg`,
+  espresso: `${R2}/espresso-martini.jpg`,
+  starWide: `${R2}/star-statue-wide.jpg`,
+  autumn: `${R2}/autumn-leaves.jpg`,
+};
+
+const ISSUE_PHOTOS = [
+  {
+    src: `${R2}/mural-red-01.jpg`,
+    alt: 'Woman in a red headscarf in profile against a brightly painted mural wall',
+    label: 'Mural — red scarf',
+    note: 'Eleven portraits, one painted wall',
+  },
+  {
+    src: `${R2}/pink-cocktail.jpg`,
+    alt: 'Pink cocktail with lavender sprigs and a marigold flower on a wooden table',
+    label: 'Behind the bar',
+    note: 'Seven drinks, made on shift',
+  },
+  {
+    src: `${R2}/milky-way.jpg`,
+    alt: 'The Milky Way over a dark treeline at night',
+    label: 'Night sky',
+    note: 'Stars, bokeh & red light',
+  },
+  {
+    src: `${R2}/fifth-ave-duo-1.jpg`,
+    alt: 'Two women posing at night on Fifth Avenue in front of a grand stone building',
+    label: 'Fifth Avenue',
+    note: 'Street, after dark',
+  },
+];
+
+const SKILLS = [
+  'Operations Management & Shift Leadership',
+  'Staff Training, Onboarding, and Development',
+  'Event Coordination & Banquet Logistics',
+  'Guest Services Management & Problem Resolution',
+  'Inventory Management, Purchasing, and Cost Control',
+  'High-Volume Dining & Bar Operations',
+  'Vendor Relations & Facility Coordination',
+  'Team Scheduling and Daily Workflow Execution',
+];
+
+type Job = {
+  employer: string;
+  role: string;
+  dates: string;
+  year: string;
+  current?: boolean;
+  bullets: string[];
+};
+
+const JOBS: Job[] = [
+  {
+    employer: 'Fogo de Chao',
+    role: 'Server Trainer & Bartender',
+    dates: 'Nov 2025 – Present',
+    year: '2025',
+    current: true,
+    bullets: [
+      'Direct daily floor operations and team workflow in a high-end Brazilian steakhouse, ensuring seamless execution during peak volume.',
+      'Lead comprehensive onboarding and training programs for new staff, elevating service consistency and operational standards.',
+      'Coordinate logistics and execution for large parties and events, managing pacing, special requests, and VIP guest experiences.',
+    ],
+  },
+  {
+    employer: 'Eggspectation',
+    role: 'Bar Manager',
+    dates: 'Mar 2023 – Jun 2024',
+    year: '2023',
+    bullets: [
+      'Managed end-to-end bar operations, including staff scheduling, inventory control, ordering, and opening/closing procedures.',
+      'Orchestrated service for large banquets and private events, functioning as the primary point of contact for execution and flow.',
+      'Developed and executed promotional strategies that successfully drove business growth and increased guest retention.',
+    ],
+  },
+  {
+    employer: 'Ida Claire',
+    role: 'Beverage Trainer & High-Volume Operations',
+    dates: 'Oct 2024 – Oct 2025',
+    year: '2024',
+    bullets: [
+      'Managed exceptionally high production volume in a fast-paced environment, streamlining workflow to maximize efficiency and output.',
+      'Acted as primary trainer for the beverage team, enforcing operational standards, safety procedures, and quality control.',
+      'Maintained robust ticket organization and team coordination under extreme pressure during peak service windows.',
+    ],
+  },
+  {
+    employer: 'Bovinos Brazilian Steakhouse',
+    role: 'Head Server & Floor Supervisor',
+    dates: 'Mar 2022 – Oct 2022',
+    year: '2022',
+    bullets: [
+      'Advanced rapidly from host to leadership position based on strong operational execution and reliability.',
+      'Supervised daily floor functions, team deployment, and new hire training to ensure consistent service standards.',
+    ],
+  },
+];
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -16,257 +122,456 @@ function ScrollToHash() {
   return null;
 }
 
+const NAV_LINKS = [
+  { to: '/#about', label: 'About' },
+  { to: '/#skills', label: 'Skills' },
+  { to: '/#experience', label: 'Experience' },
+  { to: '/#credentials', label: 'Credentials' },
+  { to: '/#contact', label: 'Contact' },
+];
+
 function Nav() {
   const { pathname } = useLocation();
-  const sectionLink = 'hover:text-fuchsia-400 transition-colors';
+  const onPhotography = pathname === '/photography';
   return (
-    <nav className="sticky top-0 z-50 backdrop-blur-md bg-gray-950/80 border-b border-gray-800">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-        <Link to="/" className="text-3xl font-extrabold text-gray-100 tracking-wider">
-          CASSIE <span className="text-fuchsia-500">KING</span>
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a10]/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link to="/" className="font-display text-2xl uppercase leading-none tracking-wide text-white">
+          Cassie <span className="text-fuchsia-500">King</span>
+          <span className="ml-2 inline-block h-2.5 w-2.5 rotate-45 bg-fuchsia-500 align-middle" aria-hidden="true" />
         </Link>
-        <div className="space-x-6 text-sm font-medium hidden sm:block">
-          <Link to="/#about" className={sectionLink}>About</Link>
-          <Link to="/#skills" className={sectionLink}>Skills</Link>
-          <Link to="/#experience" className={sectionLink}>Experience</Link>
-          <Link to="/#credentials" className={sectionLink}>Credentials</Link>
-          <Link to="/#contact" className={sectionLink}>Contact</Link>
+        <div className="hidden items-center gap-7 text-sm font-semibold md:flex">
+          {NAV_LINKS.map((link) => (
+            <Link key={link.to} to={link.to} className="py-1 text-gray-300 transition-colors hover:text-fuchsia-400">
+              {link.label}
+            </Link>
+          ))}
           <Link
             to="/photography"
-            className={pathname === '/photography' ? 'text-fuchsia-400 font-semibold' : sectionLink}
+            aria-current={onPhotography ? 'page' : undefined}
+            className={`rounded-full px-4 py-2 transition-colors ${
+              onPhotography ? 'bg-fuchsia-500 text-white' : 'bg-fuchsia-600 text-white hover:bg-fuchsia-500'
+            }`}
           >
             Photography
           </Link>
+        </div>
+        <div className="md:hidden">
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger asChild>
+              <button
+                type="button"
+                aria-label="Open menu"
+                className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-fuchsia-500 hover:text-fuchsia-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500"
+              >
+                <Menu size={20} />
+              </button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                align="end"
+                sideOffset={8}
+                className="z-[90] min-w-[220px] origin-top-right rounded-xl border border-white/10 bg-[#14141e] p-2 shadow-soft"
+              >
+                {NAV_LINKS.map((link) => (
+                  <DropdownMenu.Item key={link.to} asChild>
+                    <Link
+                      to={link.to}
+                      className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-gray-200 outline-none transition-colors focus:bg-fuchsia-600/20 focus:text-white data-[highlighted]:bg-fuchsia-600/20 data-[highlighted]:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </DropdownMenu.Item>
+                ))}
+                <DropdownMenu.Separator className="my-1 h-px bg-white/10" />
+                <DropdownMenu.Item asChild>
+                  <Link
+                    to="/photography"
+                    aria-current={onPhotography ? 'page' : undefined}
+                    className="flex cursor-pointer items-center gap-2 rounded-lg bg-fuchsia-600 px-3 py-2.5 text-sm font-semibold text-white outline-none transition-colors focus:bg-fuchsia-500 data-[highlighted]:bg-fuchsia-500"
+                  >
+                    <Camera size={16} />
+                    Photography
+                  </Link>
+                </DropdownMenu.Item>
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
         </div>
       </div>
     </nav>
   );
 }
 
+function SectionKicker({ label, center = false }: { label: string; center?: boolean }) {
+  return (
+    <p className={`flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-fuchsia-400 ${center ? 'justify-center' : ''}`}>
+      <span className="inline-block h-2 w-2 rotate-45 bg-fuchsia-500" aria-hidden="true" />
+      {label}
+    </p>
+  );
+}
+
 function HomePage() {
   return (
     <>
-      {/* Hero Section */}
-      <header className="max-w-5xl mx-auto px-6 py-24 md:py-32">
-        <h1 className="text-5xl md:text-7xl font-extrabold text-gray-100 tracking-tight mb-6">
-          Hospitality Operations & <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 to-blue-500">
-            Event Management
-          </span>
-        </h1>
-        <p className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
-          Running the operation, orchestrating big moments, and solving problems for guests. A proven record of directing high-volume environments and team leadership.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a href="#contact" className="bg-fuchsia-600 hover:bg-fuchsia-700 text-white px-6 py-3 rounded-md font-semibold transition-colors shadow-[0_0_15px_rgba(192,38,211,0.3)]">
-            Get in Touch
-          </a>
-          <a href="#experience" className="border border-gray-700 hover:border-fuchsia-500 hover:text-fuchsia-400 text-gray-300 px-6 py-3 rounded-md font-semibold transition-all">
-            View Experience
-          </a>
-          <Link to="/photography" className="flex items-center gap-2 border border-fuchsia-500/60 hover:border-fuchsia-400 hover:text-fuchsia-300 text-gray-200 px-6 py-3 rounded-md font-semibold transition-all">
-            <Camera size={20} />
-            Photography
-          </Link>
+      {/* Cover — full-bleed magazine cover */}
+      <header className="relative overflow-hidden">
+        <img
+          src={PHOTOS.cover}
+          alt="Portrait of a smiling woman in a red headscarf against a black mural painted with bright flowers"
+          width={1320}
+          height={1760}
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#0a0a10] via-black/25 to-black/45"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-between px-4 pb-12 pt-10 sm:px-6 md:pb-16">
+          <div>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80">
+              <MapPin size={16} className="shrink-0 text-fuchsia-400" />
+              San Antonio, Texas · Hospitality &amp; Photography
+            </p>
+            <h1 className="mt-8 font-display text-[clamp(3.75rem,15vw,10rem)] uppercase leading-[0.85] tracking-wide text-white">
+              Cassie
+              <span className="block">
+                King<span className="text-fuchsia-500">.</span>
+              </span>
+            </h1>
+          </div>
+          <div className="max-w-2xl">
+            <p className="font-serif text-2xl italic leading-snug text-white md:text-3xl">
+              Run the room. Shoot the night.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-gray-200 md:text-lg">
+              Running the operation, orchestrating big moments, and solving problems for guests. A proven
+              record of directing high-volume environments and team leadership.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a
+                href="#contact"
+                className="rounded-lg bg-fuchsia-600 px-7 py-4 font-semibold text-white shadow-[0_0_25px_rgba(192,38,211,0.25)] transition-colors hover:bg-fuchsia-500"
+              >
+                Get in Touch
+              </a>
+              <a href="#experience" className="group inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-fuchsia-400">
+                View Experience
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              </a>
+              <Link to="/photography" className="group inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-fuchsia-400">
+                <Camera size={20} />
+                Photography
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* Professional Summary */}
-      <section id="about" className="max-w-5xl mx-auto px-6 py-16">
-        <h2 className="text-2xl font-bold text-gray-100 mb-6 flex items-center">
-          <span className="bg-gray-800 p-2 rounded-lg mr-4 text-fuchsia-500">
-            <Briefcase size={24} />
-          </span>
-          Professional Summary
-        </h2>
-        <div className="bg-gray-900 border border-gray-800 p-8 rounded-xl shadow-lg">
-          <p className="text-gray-400 leading-relaxed text-lg mb-4">
-            Operations leader and management professional with 4+ years of progressive experience in high-volume hospitality environments. Proven track record in bar management, shift leadership, team development, and orchestrating large-party service. Excels at running the floor, coordinating complex logistics, and resolving guest issues under pressure.
-          </p>
-          <p className="text-gray-400 leading-relaxed text-lg">
-            Currently pursuing advanced credentials in project management and hospitality supervision to further transition into broader operations and event leadership roles.
-          </p>
+      {/* In this issue — the contents strip */}
+      <section aria-label="In this issue" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+        <div className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-6">
+          <h2 className="font-serif text-2xl italic text-white">In this issue</h2>
+          <Link to="/photography" className="group inline-flex items-center gap-1 text-sm font-semibold text-fuchsia-400 hover:text-fuchsia-300">
+            All photography
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
-      </section>
-
-      {/* Core Skills */}
-      <section id="skills" className="max-w-5xl mx-auto px-6 py-16">
-        <h2 className="text-2xl font-bold text-gray-100 mb-6 flex items-center">
-          <span className="bg-gray-800 p-2 rounded-lg mr-4 text-blue-500">
-            <Server size={24} />
-          </span>
-          Core Skills
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[
-            "Operations Management & Shift Leadership",
-            "Staff Training, Onboarding, and Development",
-            "Event Coordination & Banquet Logistics",
-            "Guest Services Management & Problem Resolution",
-            "Inventory Management, Purchasing, and Cost Control",
-            "High-Volume Dining & Bar Operations",
-            "Vendor Relations & Facility Coordination",
-            "Team Scheduling and Daily Workflow Execution"
-          ].map((skill, index) => (
-            <div key={index} className="flex items-start p-4 bg-gray-900 border border-gray-800 rounded-lg hover:border-fuchsia-900 transition-colors">
-              <ChevronRight className="text-fuchsia-500 mr-3 mt-1 shrink-0" size={18} />
-              <span className="text-gray-300">{skill}</span>
-            </div>
+        <div className="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+          {ISSUE_PHOTOS.map((photo, i) => (
+            <Link
+              key={photo.label}
+              to="/photography"
+              className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500"
+            >
+              <span className="block overflow-hidden">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full object-cover transition duration-300 group-hover:scale-[1.03] ${
+                    i % 2 === 1 ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                  }`}
+                />
+              </span>
+              <span className="mt-3 block border-t border-white/10 pt-3">
+                <span className="block font-serif text-lg italic leading-snug text-white">{photo.label}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-gray-400">{photo.note}</span>
+              </span>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Experience */}
-      <section id="experience" className="max-w-5xl mx-auto px-6 py-16">
-        <h2 className="text-2xl font-bold text-gray-100 mb-8 flex items-center">
-          <span className="bg-gray-800 p-2 rounded-lg mr-4 text-purple-500">
-            <GraduationCap size={24} />
-          </span>
-          Professional Experience
+      {/* Ticker — thin editorial folio line, not a block */}
+      <div className="border-y border-white/10 text-fuchsia-400" aria-hidden="true">
+        <Marquee
+          small
+          items={[
+            'High-volume service',
+            'Team training',
+            'Large-party logistics',
+            'Guest experience',
+            'Bar operations',
+            'Event coordination',
+            'Banquet logistics',
+            'Problem solving',
+          ]}
+        />
+      </div>
+
+      {/* Professional Summary */}
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionKicker label="About" />
+            <h2 className="mt-6 font-display text-4xl uppercase leading-[0.95] tracking-wide text-white md:text-5xl">
+              The short <span className="text-outline">version</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="text-xl font-medium leading-snug text-gray-200 md:text-2xl">
+              Operations leader and management professional with{' '}
+              <span className="font-bold text-fuchsia-400">4+ years</span> of progressive experience in{' '}
+              <span className="font-bold text-white">high-volume hospitality</span> environments. Proven track
+              record in bar management, shift leadership, team development, and orchestrating{' '}
+              <span className="font-bold text-white">large-party service</span>. Excels at running the floor,
+              coordinating complex logistics, and resolving guest issues under pressure.
+            </p>
+            <p className="mt-6 text-lg leading-relaxed text-gray-400">
+              Currently pursuing advanced credentials in project management and hospitality supervision to
+              further transition into broader operations and event leadership roles.
+            </p>
+          </div>
+        </div>
+        <figure className="mt-14">
+          <img
+            src={PHOTOS.braids}
+            alt="Close-up portrait of the model among tree branches, braids catching dappled sunlight"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+          />
+          <figcaption className="mt-3 border-t border-white/10 pt-3">
+            <span className="font-serif text-lg italic text-white">Daylight, dappled light, braids.</span>
+            <span className="mt-1 block text-sm leading-relaxed text-gray-400">
+              Shot around San Antonio — the same eye I bring to a dining room, pointed at a person.{' '}
+              <Link to="/photography" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
+                See the photography
+              </Link>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* Core Skills — the index */}
+      <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28">
+        <SectionKicker label="Core Skills" />
+        <h2 className="mt-6 font-display text-5xl uppercase leading-[0.9] tracking-wide text-white md:text-7xl">
+          What I do <span className="text-fuchsia-500">best</span>
         </h2>
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-800 before:to-transparent">
-          
-          {/* Fogo de Chao */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-gray-950 bg-fuchsia-600 text-gray-100 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_10px_rgba(192,38,211,0.5)] z-10">
-              <Briefcase size={16} />
-            </div>
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-gray-900 border border-gray-800 hover:border-fuchsia-600/50 transition-colors shadow-lg">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                <h3 className="text-xl font-bold text-gray-100">Fogo de Chao</h3>
-                <span className="text-sm text-fuchsia-400 font-medium">Nov 2025 – Present</span>
-              </div>
-              <h4 className="text-md text-gray-400 mb-4 font-medium uppercase tracking-wide">Server Trainer & Bartender</h4>
-              <ul className="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm">
-                <li>Direct daily floor operations and team workflow in a high-end Brazilian steakhouse, ensuring seamless execution during peak volume.</li>
-                <li>Lead comprehensive onboarding and training programs for new staff, elevating service consistency and operational standards.</li>
-                <li>Coordinate logistics and execution for large parties and events, managing pacing, special requests, and VIP guest experiences.</li>
-              </ul>
-            </div>
-          </div>
+        <p className="mt-6 max-w-2xl font-serif text-xl italic leading-relaxed text-gray-400">
+          Eight things, in no particular order — the working list behind every shift.
+        </p>
+        <ol className="mt-12 grid gap-x-12 md:grid-cols-2">
+          {SKILLS.map((skill, i) => (
+            <li
+              key={skill}
+              className="flex items-baseline gap-4 border-b border-white/10 py-5"
+            >
+              <span className="font-serif text-xl italic text-fuchsia-400" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="text-lg font-semibold leading-snug text-gray-100">{skill}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-          {/* Eggspectation */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-gray-950 bg-gray-800 text-gray-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <Briefcase size={16} />
-            </div>
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-600/50 transition-colors shadow-lg">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                <h3 className="text-xl font-bold text-gray-100">Eggspectation</h3>
-                <span className="text-sm text-purple-400 font-medium">Mar 2023 – Jun 2024</span>
+      {/* Experience — the story, told like a feature */}
+      <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28">
+        <SectionKicker label="Experience" />
+        <h2 className="mt-6 font-display text-5xl uppercase leading-[0.9] tracking-wide text-white md:text-7xl">
+          The story <span className="text-outline">so far</span>
+        </h2>
+        <div className="mt-12">
+          {JOBS.map((job) => (
+            <article key={job.employer} className="grid gap-6 border-t border-white/10 py-10 md:py-12 lg:grid-cols-12">
+              <div className="lg:col-span-3">
+                <p className="font-serif text-3xl italic text-white">{job.year}</p>
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-wider text-fuchsia-400">
+                  {job.dates}
+                  {job.current && (
+                    <span className="rounded-full bg-fuchsia-600 px-2 py-0.5 text-xs normal-case tracking-normal text-white">
+                      Now
+                    </span>
+                  )}
+                </p>
               </div>
-              <h4 className="text-md text-gray-400 mb-4 font-medium uppercase tracking-wide">Bar Manager</h4>
-              <ul className="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm">
-                <li>Managed end-to-end bar operations, including staff scheduling, inventory control, ordering, and opening/closing procedures.</li>
-                <li>Orchestrated service for large banquets and private events, functioning as the primary point of contact for execution and flow.</li>
-                <li>Developed and executed promotional strategies that successfully drove business growth and increased guest retention.</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Ida Claire */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-gray-950 bg-gray-800 text-gray-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <Briefcase size={16} />
-            </div>
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-600/50 transition-colors shadow-lg">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                <h3 className="text-xl font-bold text-gray-100">Ida Claire</h3>
-                <span className="text-sm text-blue-400 font-medium">Oct 2024 – Oct 2025</span>
+              <div className="lg:col-span-9">
+                <h3 className="font-display text-4xl uppercase leading-[0.95] tracking-wide text-white md:text-5xl">
+                  {job.employer}
+                </h3>
+                <p className="mt-3 text-base font-bold uppercase tracking-wider text-fuchsia-400">{job.role}</p>
+                <ul className="mt-6 space-y-3">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 leading-relaxed text-gray-300">
+                      <span className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-fuchsia-500" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h4 className="text-md text-gray-400 mb-4 font-medium uppercase tracking-wide">Beverage Trainer & High-Volume Operations</h4>
-              <ul className="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm">
-                <li>Managed exceptionally high production volume in a fast-paced environment, streamlining workflow to maximize efficiency and output.</li>
-                <li>Acted as primary trainer for the beverage team, enforcing operational standards, safety procedures, and quality control.</li>
-                <li>Maintained robust ticket organization and team coordination under extreme pressure during peak service windows.</li>
-              </ul>
-            </div>
-          </div>
+            </article>
+          ))}
+        </div>
+        <figure className="mt-8 border-t border-white/10 pt-10">
+          <img
+            src={PHOTOS.espresso}
+            alt="Espresso martini in a coupe glass with caramel drizzle and three coffee beans, on a bar mat"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+          />
+          <figcaption className="mt-3 border-t border-white/10 pt-3">
+            <span className="font-serif text-lg italic text-white">From the bar.</span>
+            <span className="mt-1 block text-sm leading-relaxed text-gray-400">
+              An espresso martini, made on shift — caramel drizzle, three beans, and a perfect foam. The bar is where the night is made.{' '}
+              <Link to="/photography" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
+                See the drinks
+              </Link>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
 
-          {/* Bovinos Brazilian Steakhouse */}
-          <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-gray-950 bg-gray-800 text-gray-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <Briefcase size={16} />
-            </div>
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-600/50 transition-colors shadow-lg">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                <h3 className="text-xl font-bold text-gray-100">Bovinos Brazilian Steakhouse</h3>
-                <span className="text-sm text-purple-400 font-medium">Mar 2022 – Oct 2022</span>
-              </div>
-              <h4 className="text-md text-gray-400 mb-4 font-medium uppercase tracking-wide">Head Server & Floor Supervisor</h4>
-              <ul className="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm">
-                <li>Advanced rapidly from host to leadership position based on strong operational execution and reliability.</li>
-                <li>Supervised daily floor functions, team deployment, and new hire training to ensure consistent service standards.</li>
-              </ul>
-            </div>
-          </div>
-
+      {/* Photo break — after dark */}
+      <section aria-label="Photography: after dark" className="relative overflow-hidden">
+        <img
+          src={PHOTOS.starWide}
+          alt="Concrete statue of a figure holding a small white star, seen from below at night with a red-lit tower behind"
+          width={1320}
+          height={1760}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 md:py-40">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-amber-400">
+            <span className="inline-block h-2 w-2 rotate-45 bg-amber-400" aria-hidden="true" />
+            After dark — Photography
+          </p>
+          <h2 className="mt-6 max-w-3xl font-display text-5xl uppercase leading-[0.9] tracking-wide text-white md:text-7xl">
+            Gold light. Night streets.
+          </h2>
+          <p className="mt-6 max-w-xl font-serif text-xl italic leading-relaxed text-gray-200">
+            Portraits after the dinner rush — flash, city lights, and the world of the “Gasoline!” music video.
+          </p>
+          <Link
+            to="/photography"
+            className="mt-10 inline-flex items-center gap-2 rounded-lg bg-fuchsia-600 px-7 py-4 font-semibold text-white shadow-[0_0_25px_rgba(192,38,211,0.25)] transition-colors hover:bg-fuchsia-500"
+          >
+            <Camera size={20} />
+            See the photography
+            <ArrowUpRight size={20} />
+          </Link>
         </div>
       </section>
 
       {/* Credentials */}
-      <section id="credentials" className="max-w-5xl mx-auto px-6 py-16">
-        <h2 className="text-2xl font-bold text-gray-100 mb-8 flex items-center">
-          <span className="bg-gray-800 p-2 rounded-lg mr-4 text-emerald-500">
-            <Award size={24} />
-          </span>
-          Credentials & Certifications
+      <section id="credentials" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:py-28">
+        <SectionKicker label="Credentials" />
+        <h2 className="mt-6 font-display text-5xl uppercase leading-[0.9] tracking-wide text-white md:text-7xl">
+          Certified <span className="text-fuchsia-500">&amp;</span> counting
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-gray-900 border border-emerald-900/50 p-6 rounded-xl shadow-lg hover:border-emerald-500/50 transition-colors">
-            <h3 className="text-lg font-bold text-gray-100 mb-2">Active Certifications</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start">
-                <ChevronRight className="text-emerald-500 mr-2 shrink-0 mt-0.5" size={16} />
-                <span className="text-gray-300 text-sm">Food Manager's Certification (Texas)</span>
+        <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <div>
+            <h3 className="font-serif text-2xl italic text-white">Active certifications</h3>
+            <ul className="mt-6 space-y-4 border-t border-white/10 pt-6">
+              {[
+                "Food Manager’s Certification (Texas)",
+                'TABC Certification (Texas)',
+                "Food Handler’s Certification (Texas)",
+              ].map((cert) => (
+                <li key={cert} className="flex items-start gap-3 font-semibold text-gray-100">
+                  <Check size={18} className="mt-0.5 shrink-0 text-fuchsia-400" />
+                  {cert}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-serif text-2xl italic text-white">In progress</h3>
+            <ul className="mt-6 space-y-4 border-t border-white/10 pt-6">
+              <li className="flex items-start gap-3 font-semibold text-gray-100">
+                <Check size={18} className="mt-0.5 shrink-0 text-amber-400" />
+                <span>
+                  Google Project Management Certificate
+                  <span className="block text-sm font-medium text-gray-400">Coursera</span>
+                </span>
               </li>
-              <li className="flex items-start">
-                <ChevronRight className="text-emerald-500 mr-2 shrink-0 mt-0.5" size={16} />
-                <span className="text-gray-300 text-sm">TABC Certification (Texas)</span>
-              </li>
-              <li className="flex items-start">
-                <ChevronRight className="text-emerald-500 mr-2 shrink-0 mt-0.5" size={16} />
-                <span className="text-gray-300 text-sm">Food Handler's Certification (Texas)</span>
+              <li className="flex items-start gap-3 font-semibold text-gray-100">
+                <Check size={18} className="mt-0.5 shrink-0 text-amber-400" />
+                <span>
+                  Certified Hospitality Supervisor (CHS)
+                  <span className="block text-sm font-medium text-gray-400">AHLEI</span>
+                </span>
               </li>
             </ul>
           </div>
-          
-          <div className="bg-gray-900 border border-blue-900/50 p-6 rounded-xl shadow-lg hover:border-blue-500/50 transition-colors">
-            <h3 className="text-lg font-bold text-gray-100 mb-2">In Progress</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start">
-                <ChevronRight className="text-blue-500 mr-2 shrink-0 mt-0.5" size={16} />
-                <span className="text-gray-300 text-sm">Google Project Management Certificate <br/><span className="text-gray-500 text-xs">Coursera</span></span>
-              </li>
-              <li className="flex items-start">
-                <ChevronRight className="text-blue-500 mr-2 shrink-0 mt-0.5" size={16} />
-                <span className="text-gray-300 text-sm">Certified Hospitality Supervisor (CHS) <br/><span className="text-gray-500 text-xs">AHLEI</span></span>
-              </li>
-            </ul>
-          </div>
-
-
         </div>
       </section>
 
+      {/* Quiet break — autumn, before the close */}
+      <section aria-label="Autumn leaves at sunset" className="relative overflow-hidden">
+        <img
+          src={PHOTOS.autumn}
+          alt="Backlit red oak leaves in a forest at sunset"
+          width={1320}
+          height={1760}
+          loading="lazy"
+          decoding="async"
+          className="h-[52vh] w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
+        <p className="absolute inset-0 flex items-center justify-center px-4 text-center font-serif text-2xl italic text-white md:text-4xl">
+          The quiet after the rush.
+        </p>
+      </section>
+
       {/* Contact */}
-      <section id="contact" className="max-w-5xl mx-auto px-6 py-16 mb-16">
-        <div className="bg-gradient-to-r from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-10 text-center shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-fuchsia-500 via-purple-500 to-blue-500"></div>
-          <h2 className="text-3xl font-bold text-gray-100 mb-4">Let's Connect</h2>
-          <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-            Currently open for new management and operations opportunities. Whether you have a question or just want to say hi, my inbox is always open!
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-            <a href="mailto:opportunities@cassieking.org" className="flex items-center gap-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white px-8 py-4 rounded-lg font-semibold transition-all shadow-[0_0_20px_rgba(192,38,211,0.2)]">
-              <Mail size={20} />
-              opportunities@cassieking.org
-            </a>
-            <a href="https://www.linkedin.com/in/cassienking" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors border border-gray-700">
-              <Linkedin size={20} />
-              LinkedIn Profile
-            </a>
-          </div>
+      <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 pt-20 text-center sm:px-6 md:pb-32 md:pt-28">
+        <SectionKicker label="Contact" center />
+        <h2 className="mx-auto mt-8 font-display text-[clamp(3.5rem,13vw,9rem)] uppercase leading-[0.85] tracking-wide text-white">
+          Let&rsquo;s <span className="text-fuchsia-500">talk.</span>
+        </h2>
+        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-gray-400">
+          Currently open for new management and operations opportunities. Whether you have a question or just
+          want to say hi, my inbox is always open!
+        </p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href="mailto:opportunities@cassieking.org"
+            className="flex items-center gap-2 rounded-lg bg-fuchsia-600 px-7 py-4 font-semibold text-white shadow-[0_0_25px_rgba(192,38,211,0.25)] transition-colors hover:bg-fuchsia-500"
+          >
+            <Mail size={20} />
+            opportunities@cassieking.org
+          </a>
+          <a
+            href="https://www.linkedin.com/in/cassienking"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-7 py-4 font-semibold text-white transition-colors hover:border-fuchsia-500 hover:text-fuchsia-400"
+          >
+            <Linkedin size={20} />
+            LinkedIn Profile
+          </a>
         </div>
       </section>
     </>
@@ -275,18 +580,28 @@ function HomePage() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-300 font-sans selection:bg-fuchsia-900 selection:text-fuchsia-50">
+    <div className="min-h-screen bg-[#0a0a10] font-sans text-gray-300 selection:bg-fuchsia-900 selection:text-fuchsia-50">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-fuchsia-600 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
       <ScrollToHash />
       <Nav />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/photography" element={<Photography />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-      {/* Footer */}
-      <footer className="border-t border-gray-900 bg-gray-950 py-8 text-center text-gray-500 text-sm">
-        <p>&copy; {new Date().getFullYear()} Cassie King. All Rights Reserved.</p>
-        <p className="mt-2">cassieking.org</p>
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/photography" element={<Photography />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </main>
+      <footer className="border-t border-white/10 bg-[#0a0a10] py-10 text-center text-sm text-gray-500">
+        <p className="font-display text-xl uppercase tracking-wide text-gray-300">
+          Cassie <span className="text-fuchsia-500">King</span>
+        </p>
+        <p className="mt-3">&copy; {new Date().getFullYear()} Cassie King. All Rights Reserved.</p>
+        <p className="mt-1">San Antonio, Texas · cassieking.org</p>
       </footer>
     </div>
   );

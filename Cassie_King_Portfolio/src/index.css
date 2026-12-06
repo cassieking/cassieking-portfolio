@@ -2,11 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   padding: 0;
+  background-color: #0a0a10;
+  color: #f4f4f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #c026d3;
+  color: #fdf4ff;
+}
+
+:focus-visible {
+  outline: 2px solid #e879f9;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Outlined display text — solid fill on hover/focus stays readable */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 244, 245, 0.75);
+}
+
+.text-outline-fuchsia {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 121, 249, 0.9);
+}
+
+/* Editorial drop cap for chapter intros */
+.drop-cap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.4em;
+  font-weight: 500;
+  float: left;
+  line-height: 0.8;
+  padding-right: 0.12em;
+  padding-top: 0.05em;
+  color: #e879f9;
+}
+
+/* Radix Dialog enter animation (classes, not inline styles — see better-ui gotchas) */
+.radix-overlay[data-state='open'] {
+  animation: overlay-show 150ms ease-out;
+}
+
+.radix-content[data-state='open'] {
+  animation: content-show 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .radix-overlay[data-state='open'],
+  .radix-content[data-state='open'] {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
