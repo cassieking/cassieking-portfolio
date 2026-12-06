@@ -1,0 +1,2 @@
+Cloudflare auto-build push test — 2026-12-06
+This file was added to test whether a push to main triggers a Cloudflare Workers Build. It will be removed after the test.
