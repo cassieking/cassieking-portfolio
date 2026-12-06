@@ -1,25 +1,51 @@
+import { useEffect } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { Mail, Linkedin, ChevronRight, Briefcase, GraduationCap, Server, Award, Camera } from 'lucide-react';
+import Photography from './Photography';
 
-import { Mail, Linkedin, ChevronRight, Briefcase, GraduationCap, Server, Award } from 'lucide-react';
+function ScrollToHash() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+  return null;
+}
 
-function App() {
+function Nav() {
+  const { pathname } = useLocation();
+  const sectionLink = 'hover:text-fuchsia-400 transition-colors';
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-300 font-sans selection:bg-fuchsia-900 selection:text-fuchsia-50">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 backdrop-blur-md bg-gray-950/80 border-b border-gray-800">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-          <a href="#" className="text-3xl font-extrabold text-gray-100 tracking-wider">
-            CASSIE <span className="text-fuchsia-500">KING</span>
-          </a>
-          <div className="space-x-6 text-sm font-medium hidden sm:block">
-            <a href="#about" className="hover:text-fuchsia-400 transition-colors">About</a>
-            <a href="#skills" className="hover:text-fuchsia-400 transition-colors">Skills</a>
-            <a href="#experience" className="hover:text-fuchsia-400 transition-colors">Experience</a>
-            <a href="#credentials" className="hover:text-fuchsia-400 transition-colors">Credentials</a>
-            <a href="#contact" className="hover:text-fuchsia-400 transition-colors">Contact</a>
-          </div>
+    <nav className="sticky top-0 z-50 backdrop-blur-md bg-gray-950/80 border-b border-gray-800">
+      <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <Link to="/" className="text-3xl font-extrabold text-gray-100 tracking-wider">
+          CASSIE <span className="text-fuchsia-500">KING</span>
+        </Link>
+        <div className="space-x-6 text-sm font-medium hidden sm:block">
+          <Link to="/#about" className={sectionLink}>About</Link>
+          <Link to="/#skills" className={sectionLink}>Skills</Link>
+          <Link to="/#experience" className={sectionLink}>Experience</Link>
+          <Link to="/#credentials" className={sectionLink}>Credentials</Link>
+          <Link to="/#contact" className={sectionLink}>Contact</Link>
+          <Link
+            to="/photography"
+            className={pathname === '/photography' ? 'text-fuchsia-400 font-semibold' : sectionLink}
+          >
+            Photography
+          </Link>
         </div>
-      </nav>
+      </div>
+    </nav>
+  );
+}
 
+function HomePage() {
+  return (
+    <>
       {/* Hero Section */}
       <header className="max-w-5xl mx-auto px-6 py-24 md:py-32">
         <h1 className="text-5xl md:text-7xl font-extrabold text-gray-100 tracking-tight mb-6">
@@ -31,13 +57,17 @@ function App() {
         <p className="text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
           Running the operation, orchestrating big moments, and solving problems for guests. A proven record of directing high-volume environments and team leadership.
         </p>
-        <div className="flex space-x-4">
+        <div className="flex flex-wrap gap-4">
           <a href="#contact" className="bg-fuchsia-600 hover:bg-fuchsia-700 text-white px-6 py-3 rounded-md font-semibold transition-colors shadow-[0_0_15px_rgba(192,38,211,0.3)]">
             Get in Touch
           </a>
           <a href="#experience" className="border border-gray-700 hover:border-fuchsia-500 hover:text-fuchsia-400 text-gray-300 px-6 py-3 rounded-md font-semibold transition-all">
             View Experience
           </a>
+          <Link to="/photography" className="flex items-center gap-2 border border-fuchsia-500/60 hover:border-fuchsia-400 hover:text-fuchsia-300 text-gray-200 px-6 py-3 rounded-md font-semibold transition-all">
+            <Camera size={20} />
+            Photography
+          </Link>
         </div>
       </header>
 
@@ -239,7 +269,20 @@ function App() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
+function App() {
+  return (
+    <div className="min-h-screen bg-gray-950 text-gray-300 font-sans selection:bg-fuchsia-900 selection:text-fuchsia-50">
+      <ScrollToHash />
+      <Nav />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/photography" element={<Photography />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
       {/* Footer */}
       <footer className="border-t border-gray-900 bg-gray-950 py-8 text-center text-gray-500 text-sm">
         <p>&copy; {new Date().getFullYear()} Cassie King. All Rights Reserved.</p>
