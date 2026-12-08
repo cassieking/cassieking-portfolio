@@ -179,3 +179,55 @@ Cassie preferred the v2 magazine version over v3, so the v3 caption-trim / colla
 - Manual walk (v2 script, `~/workspace/photography-build/better-ui-checks/manual-walk-v2.mjs`): **13/13 PASS** — phone 390px no horizontal overflow, menu opens and navigates, lightbox 9/53 → 10/53 → 8/53, Escape closes, focus returns, Autumn 53/53 wraps to 1/53, focus returns. Extra overflow probe: `scrollWidth` = viewport width at 390px and 1280px on both routes.
 - Gate (`better_ui_gate.py` on this project, 2026-12-06): **10 ok, 1 RED** — step 3 guidelines checker, the same environmental exception as v1/v2 (sandbox browser cannot reach the internet; zero JS exceptions). Step 4 polish: "all seven questions pass or carry an exception". Identical to the v2 gate result, as expected for a byte-identical build.
 - Push manifests `~/workspace/photography-build/paths-text.txt` and `paths.txt` unchanged (11 text paths). Files changed by the revert: `src/App.tsx`, `src/Photography.tsx`, `better-ui-run.md` (this file). No new files, no binaries.
+
+## Deep links + captions in Cassie's voice — 2026-12-07
+
+Two pieces of feedback from Cassie, folded into one local revision. Nothing was pushed or deployed; the live site is still the v2 magazine version (Worker version from commit `3efbd52a`).
+
+### 1. Deep links — home links now land on the right chapter
+
+Cassie: "When you click on certain sections, like see more drinks, it takes you to the top of the photos page not to the specific subsection with cocktails." Root cause: every home link to /photography was a plain `to="/photography"` even though the chapters already had heading ids and `ScrollToHash` in App.tsx already scrolled to `document.querySelector(hash)` on route/hash change. The mechanism existed; the links just didn't use it.
+
+- "See the drinks" (espresso-martini figcaption, Experience) → `/photography#series-bar`.
+- "See the photography" (braids figcaption, About) → `/photography#series-daylight` (the braids photo is Chapter 01).
+- "In this issue" strip: each item now carries its own chapter link (`to` field on ISSUE_PHOTOS) — mural-red-01 → `#series-mural`, pink-cocktail → `#series-bar`, milky-way → `#series-night-sky`, fifth-ave-duo-1 → `#series-street`.
+- Left plain `/photography` (top of page is correct): "All photography", nav Photography links (desktop + mobile menu), cover "Photography" link, and the "After dark" section's "See the photography" button (a general CTA, not tied to one chapter).
+- `scroll-mt-24` added to the photography chapter headings (the `ChapterHeading` h2 and the Chapter 05 drawn heading) so a hash jump lands with the chapter title visible below the sticky nav — same margin the home sections already use. No change to `ScrollToHash` was needed: it fires after render, the headings exist by then, and no retry/guard was required.
+- Walk note: the first walk run measured two far-down chapters mid-scroll (Night Sky top=505px, Street top=462px) because `scrollIntoView({behavior:'smooth'})` was still animating at the fixed 1200ms wait. The walk now polls until `window.scrollY` is stable before measuring; every heading then lands at exactly top=96px (the scroll-mt-24 offset).
+
+### 2. Captions rewritten — plain, like Cassie would say them
+
+Cassie: "I also feel like some of the captions on the photo are too descriptive, and sound a lil too forced and like ai." All 53 photo captions (serif-italic title + gray caption under each figure) were rewritten shorter and plainer: no purple adjectives, no narrating what's plainly visible, no em-dash flourishes, no "gallery placard" lines. A caption now names the moment in a few words to one short line. The lightbox caption line and counter title use the same rewritten text automatically (they read `title`/`caption`). The two home figcaptions were rewritten the same way. Eight chapter intro blurbs that read the same forced way were trimmed to their first plain sentence (Ch 01, 03, 04, 05, 06, 07, 08, 11); Ch 02, 09, 10 blurbs, the Daylight pull quote, and the Gasoline video feature were left alone. Alt text (screen-reader descriptions) untouched. No photos, order, chapters, or lightbox mechanics changed; resume facts verbatim.
+
+Before → after (a few):
+- Dandelion crown: "A pink dress, a jeweled crown, and the loudest laugh of the day." → "She would not stop laughing."
+- Braids close-up: "The detail shot — light through the leaves, braids doing the talking." → "Close enough to see the braids."
+- Espresso martini: "Caramel drizzle, three beans, and a perfect foam — made on shift." → "Made on shift. Three beans, always."
+- Mural 11: "The mural doing the talking." → "Let the wall talk."
+- Ivy peek: "Half-hidden by ivy. One eye, a black mask, and the feeling of being found." → "Found you."
+- Blueberry Smash: "The receipt says Blueberry Smash — one pink, one gold, both on the bar." → "One pink, one gold."
+- Home braids figcaption: "Daylight, dappled light, braids." + "Shot around San Antonio — the same eye I bring to a dining room, pointed at a person." → "Braids in the sun." + "Shot around San Antonio."
+- Home espresso figcaption: "An espresso martini, made on shift — caramel drizzle, three beans, and a perfect foam. The bar is where the night is made." → "Made on shift. Three beans, always."
+
+Side effect worth knowing: the built CSS shrank 25.18 kB → 24.90 kB because the old straw-hat-bw caption contained the word "shadow", which Tailwind's content scanner had picked up as the `.shadow` utility. That utility was never applied to any element, so dropping it changes nothing visually.
+
+### Build
+
+`npm run build` passes: `dist/assets/index-npG3LEgO.js` 313.71 kB (gzip 98.79 kB), CSS `index-C0CNhaPP.css` 24.90 kB (gzip 5.47 kB). All 53 photo filenames verified present in the built bundle; all five hash strings (`series-bar`, `series-daylight`, `series-mural`, `series-night-sky`, `series-street`) present; no old caption phrases remain in the bundle (checked: "dappled light", "feeling of being found", "loudest laugh of the day", "the wall disappeared" — all gone). Preview server on localhost:8471 serves the new build (200 on both routes).
+
+### Gate checkers (deep-link + captions revision)
+
+- Components: home `0 fail, 1 warn, 2 pass`; photography + lightbox `0 fail, 0 warn, 9 pass`. See §2.
+- Guidelines: home `1 fail, 1 warn, 14 pass`; photography `1 fail, 1 warn, 14 pass`. The single fail on both routes is `no-page-errors`, same environmental exception as v1/v2/v3 (sandbox browser cannot reach the internet — `ERR_TUNNEL_CONNECTION_FAILED` for Google Fonts/R2 — plus one 404 for `/favicon.ico`, which the preview server doesn't serve; the live site serves a favicon, and the project has no favicon file. Zero JS exceptions). Warns: skip link 1×1 while visually hidden (correct pattern) + home's inline links under 24px tall (body-copy links, accepted). `no-image-caused-cls` passes on both routes. See §3.
+- Manual walk: **21/21 PASS** (`~/workspace/photography-build/better-ui-checks/manual-walk-dl.mjs`) — desktop: "See the drinks" → `#series-bar` with the Behind the Bar heading in view (top=96px); "See the photography" → `#series-daylight`; issue mural → `#series-mural`; issue drinks → `#series-bar`; issue night sky → `#series-night-sky`; issue fifth ave → `#series-street`; "All photography" → plain `/photography` at scrollY=0; direct load `/photography#series-bar` lands on the chapter; nav Photography from a hash returns to plain `/photography` at top. Phone 390px: no horizontal overflow on either route; "See the drinks" → `#series-bar` heading in view (top=96px).
+- Polish review (`~/workspace/photography-build/better-ui-checks/`, `-dl` files):
+  - Home 1280×800 (`home-polish-dl.json`): PASS focal, PASS content; FAIL spacing (2% off-grid, 17 distinct values — Tailwind 4px scale, same exception as v2); FAIL type (12 sizes, 3 families — Anton + Playfair + Inter editorial pairing); FAIL color (1 gradient = hero cover scrim, 83 saturated elements, 2 accent hues — fuchsia + amber/gold brand system); FAIL details (1 radii, 0 nested clashes, 3 icon sizes {16, 20, 24}, accepted); motion UNVERIFIED with no overlay open.
+  - Home 390×844 (`home-polish-phone-dl.json`): PASS focal, PASS content; same spacing/type/color/details exceptions (11 sizes, 16 distinct spacing values at phone width); layout `horizontalOverflow: false`; motion UNVERIFIED.
+  - Home menu open at 390px (`home-polish-menu-dl.json`): same exceptions; motion PASS, 0 overlays not growing from trigger.
+  - Photography 1280×800 (`photo-polish-dl.json`): PASS focal, PASS content; FAIL spacing (0% off-grid, 13 distinct values — same exception); FAIL type (9 sizes, 3 families — same editorial-pairing exception); FAIL color (19 saturated, 2 hues — same brand-system exception); FAIL details (2 radii, 1 border over 1px = the deliberate 2px fuchsia quote bar, 2 icon sizes); motion UNVERIFIED.
+  - Photography 390×844 (`photo-polish-phone-dl.json`): PASS focal, PASS content; same exceptions (12 distinct spacing values at phone width); layout `horizontalOverflow: false`; motion UNVERIFIED.
+  - Photography lightbox open (`photo-polish-lightbox-dl.json`): same exceptions; motion FAIL (0 slow animations, 1 overlay not growing from trigger) — exception, same as v1/v2: a full-screen dialog intentionally centres and fades/scales in 150ms; the grow-from-trigger rule is for menus/popovers, not full-screen dialogs.
+  - Layout note: the home 1280px probe lists the marquee's inner spans as "overflowing elements" — expected; the marquee track is intentionally wider than the viewport inside an `overflow-hidden` container.
+- Screenshots: better-ui-screenshots/home-polish-dl.png, home-polish-menu-dl.png, home-polish-phone-dl.png, photo-polish-dl.png, photo-polish-phone-dl.png, photo-polish-lightbox-dl.png (layout only — photos and Google Fonts render as empty frames in the sandbox browser because R2/fonts are blocked by the egress proxy; photo delivery was verified separately via curl 200 + exact sizes/content-type, and on the live v2 site).
+- Gate (`better_ui_gate.py` on this project, 2026-12-07): **10 ok, 1 RED** — step 3 guidelines checker, same environmental exception as v1/v2/v3. Step 4 polish: "all seven questions pass or carry an exception".
+- Push manifests `~/workspace/photography-build/paths-text.txt` and `paths.txt` unchanged (11 text paths). Files changed by this revision: `src/App.tsx`, `src/Photography.tsx`, `better-ui-run.md` (this file). No new files, no binaries. Playwright for the browser checks was installed into `/tmp/dl-check` (ephemeral; `playwright` + `playwright-core` 1.65.2) using the cached Chromium 1255 binary — the project itself was not modified to add it.

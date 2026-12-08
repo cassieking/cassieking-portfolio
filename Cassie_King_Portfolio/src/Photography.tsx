@@ -16,20 +16,20 @@ const daylightPhotos: Photo[] = [
   {
     src: `${R2}/they-them-seated.jpg`,
     alt: "Portrait of a model with long braids wearing a black THEY/THEM top, seated outdoors among trees in bright daylight",
-    title: "Seated, looking straight at the camera",
-    caption: "Direct eye contact, daylight through the trees — the anchor of the series.",
+    title: "Straight at the camera",
+    caption: "The one that started it.",
   },
   {
     src: `${R2}/they-them-standing.jpg`,
     alt: "Full-body portrait of the same model standing on a railing beneath tall trees, shot from a low angle against the sky",
-    title: "Standing tall under the trees",
-    caption: "Low angle, open sky — the same afternoon, a bigger frame.",
+    title: "Up on the railing",
+    caption: "Same afternoon, bigger frame.",
   },
   {
     src: `${R2}/braids-closeup.jpg`,
     alt: "Close-up portrait of the model among tree branches, braids catching dappled sunlight",
-    title: "Braids in dappled light",
-    caption: "The detail shot — light through the leaves, braids doing the talking.",
+    title: "Braids and sunlight",
+    caption: "Close enough to see the braids.",
   },
 ];
 
@@ -37,20 +37,20 @@ const gasolinePhotos: Photo[] = [
   {
     src: `${R2}/chandelier-suit.jpg`,
     alt: "Portrait of a man in a black suit with his hand across his face, standing before a glowing gold chandelier",
-    title: "Gold chandelier, black suit",
-    caption: "Warm, moody, a little mysterious — the hero shot of the Gasoline series.",
+    title: "Gold light, black suit",
+    caption: "The hero shot.",
   },
   {
     src: `${R2}/red-hat-smile.jpg`,
     alt: "Portrait of a smiling man in a wide red and black hat and clear glasses in bright daylight",
     title: "Red hat, big smile",
-    caption: "The colour pop — the same hats, a totally different mood.",
+    caption: "Same hats, different mood.",
   },
   {
     src: `${R2}/night-hat.jpg`,
     alt: "Candid night portrait of a man in a black hat and puffer jacket under city lights",
-    title: "Night streets, flash on",
-    caption: "Flash, city lights, late night — the candid close to the series.",
+    title: "Flash on, late night",
+    caption: "The candid one.",
   },
 ];
 
@@ -59,19 +59,19 @@ const kingPhotos: Photo[] = [
     src: `${R2}/straw-hat-color.jpg`,
     alt: "Portrait of a young woman in a wide straw hat and white floral off-shoulder top, smiling in bright daylight",
     title: "Straw hat, in colour",
-    caption: "Bright daylight, a wide straw hat, and a smile — the colour half of the pair.",
+    caption: "The colour half.",
   },
   {
     src: `${R2}/straw-hat-bw.jpg`,
     alt: "Black-and-white portrait of the same young woman in a wide straw hat, seated, with a King Photography watermark",
     title: "Straw hat, in black & white",
-    caption: "The same afternoon, the same hat — stripped back to light and shadow.",
+    caption: "Same afternoon, no colour.",
   },
   {
     src: `${R2}/dandelion-crown.jpg`,
     alt: "Young girl in a pink beaded dress and jeweled crown, laughing while blowing a dandelion among yellow wildflowers",
     title: "Dandelion crown",
-    caption: "A pink dress, a jeweled crown, and the loudest laugh of the day.",
+    caption: "She would not stop laughing.",
   },
 ];
 
@@ -80,19 +80,19 @@ const peekPhotos: Photo[] = [
     src: `${R2}/ivy-peek.jpg`,
     alt: "Woman peeking through ivy leaves, wearing a black mask, one eye visible",
     title: "Peek — ivy",
-    caption: "Half-hidden by ivy. One eye, a black mask, and the feeling of being found.",
+    caption: "Found you.",
   },
   {
     src: `${R2}/fern-peek.jpg`,
     alt: "Woman peeking through ferns, one eye visible",
     title: "Peek — ferns",
-    caption: "Ferns doing the framing — a face appearing out of the green.",
+    caption: "Out of the green.",
   },
   {
     src: `${R2}/grass-peek.jpg`,
     alt: "Woman peeking through tall grass, wearing a black mask, one eye visible",
     title: "Peek — tall grass",
-    caption: "Tall grass, one eye, and a game of hide-and-seek with the camera.",
+    caption: "Hide and seek.",
   },
 ];
 
@@ -101,13 +101,13 @@ const drawnPhotos: Photo[] = [
     src: `${R2}/pencil-sketch.jpg`,
     alt: "Pencil sketch of a bearded man with glasses, with a pencil visible in the frame",
     title: "From the sketchbook",
-    caption: "The only pencil drawing in the set — a bearded man with glasses, pencil in frame.",
+    caption: "Pencil, not a camera.",
   },
   {
     src: `${R2}/digital-portrait.jpg`,
     alt: "Digital painting on a tablet screen of a man with round glasses, a cap, and a gold ankh earring, the drawing still unfinished at the edges",
     title: "Painted on a tablet",
-    caption: "A portrait in progress — glasses, cap, and a gold ankh earring, drawn on a screen instead of paper.",
+    caption: "Still unfinished at the edges.",
   },
 ];
 
@@ -115,68 +115,68 @@ const muralPhotos: Photo[] = [
   {
     src: `${R2}/mural-red-01.jpg`,
     alt: "Woman in a red headscarf in profile against a brightly painted mural wall",
-    title: "Mural — in profile",
-    caption: "Red scarf against the painted wall, looking out.",
+    title: "In profile",
+    caption: "Looking out.",
   },
   {
     src: `${R2}/mural-red-02.jpg`,
     alt: "Woman in a red headscarf with both hands on her head, facing the camera against a painted mural",
-    title: "Mural — hands on her head",
-    caption: "Both hands on her head, facing the lens.",
+    title: "Hands on her head",
+    caption: "Hands up.",
   },
   {
     src: `${R2}/mural-red-03.jpg`,
     alt: "Woman in a red headscarf with a hand at her head, facing the camera and looking to the side against a painted mural",
-    title: "Mural — a hand at her head",
-    caption: "Looking off to the side, scarf tied back.",
+    title: "A hand at her head",
+    caption: "Looking away.",
   },
   {
     src: `${R2}/mural-red-04.jpg`,
     alt: "Woman in a red headscarf with one hand at her neck, looking to the side against an orange painted mural",
-    title: "Mural — orange wall",
-    caption: "One hand at her neck, the orange mural behind her.",
+    title: "Orange wall",
+    caption: "Hand at her neck.",
   },
   {
     src: `${R2}/mural-red-05.jpg`,
     alt: "Woman in a red headscarf with a hand at her cheek, gaze drifting away from the camera against a painted mural",
-    title: "Mural — a hand at her cheek",
-    caption: "Gaze drifting away from the camera.",
+    title: "Hand at her cheek",
+    caption: "Somewhere else.",
   },
   {
     src: `${R2}/mural-red-06.jpg`,
     alt: "Woman in a red headscarf with a hand at her head, looking straight out against a painted mural",
-    title: "Mural — held still",
-    caption: "A hand at her head, looking straight out.",
+    title: "Held still",
+    caption: "Straight at me.",
   },
   {
     src: `${R2}/mural-red-07.jpg`,
     alt: "Woman in a red headscarf framing her face with both hands against a painted mural",
-    title: "Mural — frame",
-    caption: "Both hands framing her face.",
+    title: "Framed",
+    caption: "Both hands up.",
   },
   {
     src: `${R2}/mural-red-08.jpg`,
     alt: "Smiling woman in a red headscarf against a black mural painted with bright flowers",
-    title: "Mural — the smile",
-    caption: "Black wall, bright flowers, and the easiest smile of the day.",
+    title: "The smile",
+    caption: "Easiest smile of the day.",
   },
   {
     src: `${R2}/mural-red-09.jpg`,
     alt: "Woman in a red headscarf with both hands framing her face against a black mural painted with flowers",
-    title: "Mural — flowers",
-    caption: "Hands framing her face, painted flowers behind.",
+    title: "Flowers",
+    caption: "Hands up, flowers behind.",
   },
   {
     src: `${R2}/mural-red-10.jpg`,
     alt: "Woman in a red headscarf in profile against a black mural painted with flowers, a white car behind",
-    title: "Mural — street profile",
-    caption: "In profile by the painted pillar, a white car behind.",
+    title: "Street profile",
+    caption: "White car, painted wall.",
   },
   {
     src: `${R2}/mural-red-11.jpg`,
     alt: "Woman in a red headscarf in profile looking away, against a painted mural with a car behind",
-    title: "Mural — looking away",
-    caption: "The mural doing the talking.",
+    title: "Looking away",
+    caption: "Let the wall talk.",
   },
 ];
 
@@ -185,43 +185,43 @@ const drinksPhotos: Photo[] = [
     src: `${R2}/espresso-martini.jpg`,
     alt: "Espresso martini in a coupe glass with caramel drizzle and three coffee beans, on a bar mat",
     title: "Espresso martini",
-    caption: "Caramel drizzle, three beans, and a perfect foam — made on shift.",
+    caption: "Made on shift. Three beans, always.",
   },
   {
     src: `${R2}/lime-cocktail.jpg`,
     alt: "Pale cocktail in a stemmed glass with a lime wedge and orange dots, on a wooden restaurant table",
-    title: "Lime & chili dots",
-    caption: "A pale, bright pour with a lime wedge and drops of chili oil.",
+    title: "Lime and chili",
+    caption: "Pale, bright, a little heat.",
   },
   {
     src: `${R2}/lavender-drink.jpg`,
     alt: "Tall layered drink with lavender buds on the foam, on a bar mat in a restaurant",
     title: "Lavender foam",
-    caption: "Lavender on the foam, layers underneath — a slow pour.",
+    caption: "Slow pour, lavender on top.",
   },
   {
     src: `${R2}/pink-cocktail.jpg`,
     alt: "Pink cocktail with lavender sprigs and a marigold flower on a wooden table",
-    title: "Pink, with marigold",
-    caption: "Pink, floral, and a marigold on the rim.",
+    title: "Pink with marigold",
+    caption: "Marigold on the rim.",
   },
   {
     src: `${R2}/hamsa-flower-cocktail.jpg`,
     alt: "Pink cocktail in a cut-glass tumbler with floating flowers and a Hamsa ice cube, outdoors",
-    title: "Hamsa & flowers",
-    caption: "Flowers floating on top, a Hamsa frozen into the ice.",
+    title: "Hamsa and flowers",
+    caption: "A Hamsa, frozen in the ice.",
   },
   {
     src: `${R2}/blueberry-smash-duo.jpg`,
     alt: "Two cocktails on a bar — a yellow one with mint and orange, and a pink one with blueberries and mint — with a receipt reading Blueberry Smash",
     title: "Blueberry Smash, for two",
-    caption: "The receipt says Blueberry Smash — one pink, one gold, both on the bar.",
+    caption: "One pink, one gold.",
   },
   {
     src: `${R2}/pink-flower-cocktail.jpg`,
     alt: "Pink cocktail in a wine glass with a yellow flower and lemon twist, on a teal table",
-    title: "Pink, with a yellow flower",
-    caption: "A yellow flower and a lemon twist on a pink pour.",
+    title: "Yellow flower, pink drink",
+    caption: "Lemon twist, yellow flower.",
   },
 ];
 
@@ -230,43 +230,43 @@ const cityNightsPhotos: Photo[] = [
     src: `${R2}/star-statue-wide.jpg`,
     alt: "Concrete statue of a figure holding a small white star, seen from below at night with a red-lit tower behind",
     title: "Holding a star",
-    caption: "A concrete figure holding a star, the red tower behind her.",
+    caption: "Concrete, holding a star.",
   },
   {
     src: `${R2}/star-statue-close.jpg`,
     alt: "Close view of a concrete statue holding a small white star at night, red-lit building behind",
-    title: "The star, up close",
-    caption: "The same statue, closer — the star pinched between stone fingers.",
+    title: "Up close",
+    caption: "Same statue, closer.",
   },
   {
     src: `${R2}/saint-statue.jpg`,
     alt: "Bronze statue of a saint holding a child, lit at night among palm fronds and a stone wall",
     title: "Saint among the palms",
-    caption: "A saint and child, lit up at night between the palms.",
+    caption: "Lit up at night.",
   },
   {
     src: `${R2}/smoke-balcony.jpg`,
     alt: "Man in a black hoodie and cap smoking on a balcony at night, smoke curling in the flash",
     title: "Smoke on the balcony",
-    caption: "Flash, smoke, and a quiet balcony at night.",
+    caption: "Quiet balcony, flash on.",
   },
   {
     src: `${R2}/locs-night.jpg`,
     alt: "Woman with locs and a black headwrap at night, hand at her hair, in a white top",
     title: "Locs, at night",
-    caption: "Locs and a black wrap, lit by flash after dark.",
+    caption: "Flash after dark.",
   },
   {
     src: `${R2}/pearl-dress-night.jpg`,
     alt: "Woman in a black dress with pearl-covered sheer sleeves and pearl necklaces at night",
     title: "Pearls at night",
-    caption: "Pearls on sheer sleeves, a black dress, string lights behind.",
+    caption: "String lights behind her.",
   },
   {
     src: `${R2}/pearl-dress-close.jpg`,
     alt: "Close view of a woman in a black pearl-covered dress at night, hands clasped",
     title: "Pearls, closer",
-    caption: "The same dress, closer — pearls catching the light.",
+    caption: "Pearls catching the light.",
   },
 ];
 
@@ -275,43 +275,43 @@ const streetPhotos: Photo[] = [
     src: `${R2}/city-couple.jpg`,
     alt: "A couple standing among downtown glass towers in daylight",
     title: "Downtown, together",
-    caption: "Glass towers and a couple in the middle of the city.",
+    caption: "In the middle of downtown.",
   },
   {
     src: `${R2}/sabrett-street-1.jpg`,
     alt: "Street scene with Sabrett hot-dog carts and a man in sunglasses looking at his phone",
     title: "Sabrett carts",
-    caption: "Sabrett umbrellas, a man on his phone, the city moving past.",
+    caption: "Man on his phone, city moving past.",
   },
   {
     src: `${R2}/sabrett-street-2.jpg`,
     alt: "Busy street crossing with Sabrett carts and a crowd walking in sunlight",
     title: "The crossing",
-    caption: "A crowd crossing in front of the carts, sun on the pavement.",
+    caption: "Sun on the pavement.",
   },
   {
     src: `${R2}/street-duo.jpg`,
     alt: "Street-style portrait of a woman in a neon green top and pinstripe shirt leaning on a pillar, and a man in a white durag exhaling smoke, with a 1350 Premier sign",
     title: "1350 Premier",
-    caption: "Neon green, smoke, and a pillar to lean on — the city, turned up.",
+    caption: "Neon green and a pillar to lean on.",
   },
   {
     src: `${R2}/best-friends.jpg`,
     alt: "Two young women hugging and smiling, one in a pink tie-dye top, warm and joyful",
     title: "Best friends",
-    caption: "Arms around each other, pink tie-dye and all — the warm close to the street set.",
+    caption: "Arms around each other.",
   },
   {
     src: `${R2}/fifth-ave-duo-1.jpg`,
     alt: "Two women posing at night on Fifth Avenue in front of a grand stone building",
     title: "Fifth Avenue, after dark",
-    caption: "Fifth Avenue at night, the library behind them.",
+    caption: "Library behind them.",
   },
   {
     src: `${R2}/fifth-ave-duo-2.jpg`,
     alt: "Two women posing at night on Fifth Avenue with a yellow taxi passing behind",
-    title: "Fifth Avenue, taxi light",
-    caption: "A yellow taxi rolling past behind them.",
+    title: "Taxi light",
+    caption: "Taxi rolling past.",
   },
 ];
 
@@ -320,37 +320,37 @@ const nightSkyPhotos: Photo[] = [
     src: `${R2}/milky-way.jpg`,
     alt: "The Milky Way over a dark treeline at night",
     title: "The Milky Way",
-    caption: "Stars over the treeline — the sky doing all the work.",
+    caption: "The sky doing the work.",
   },
   {
     src: `${R2}/staley-arch.jpg`,
     alt: "A wrought-iron arch reading STALEY silhouetted against a starry night sky",
     title: "Staley, under stars",
-    caption: "An iron arch spelling STALEY, stars above it.",
+    caption: "Stars above it.",
   },
   {
     src: `${R2}/bokeh-night.jpg`,
     alt: "Out-of-focus city lights as soft coloured circles on a dark background",
-    title: "Bokeh — night",
-    caption: "City lights, out of focus — colour with no edges.",
+    title: "Bokeh at night",
+    caption: "City lights, out of focus.",
   },
   {
     src: `${R2}/bokeh-teal.jpg`,
     alt: "Out-of-focus lights as soft circles on a teal-green background",
-    title: "Bokeh — teal",
-    caption: "The same trick, on teal — light as paint.",
+    title: "Bokeh on teal",
+    caption: "Same trick, teal version.",
   },
   {
     src: `${R2}/red-light-arcs.jpg`,
     alt: "Red light trails arcing across a dark night sky",
     title: "Red arcs",
-    caption: "Red light, painted across the night in long arcs.",
+    caption: "Painted with a light.",
   },
   {
     src: `${R2}/red-light-wave.jpg`,
     alt: "A red light trail curving like a wave across a starry night sky",
     title: "Red wave",
-    caption: "One long red wave, drawn through the stars.",
+    caption: "One long wave.",
   },
 ];
 
@@ -358,7 +358,7 @@ const autumnPhoto: Photo = {
   src: `${R2}/autumn-leaves.jpg`,
   alt: "Backlit red oak leaves in a forest at sunset",
   title: "Autumn, backlit",
-  caption: "Red oak leaves, lit from behind by the setting sun.",
+  caption: "Lit from behind.",
 };
 
 const allPhotos: Photo[] = [
@@ -393,7 +393,7 @@ function ChapterHeading({
   return (
     <div className="mx-auto max-w-6xl px-4 pt-20 md:px-6 md:pt-28">
       <p className="font-serif text-lg italic text-fuchsia-400">{chapter}</p>
-      <h2 id={id} className="mt-4 font-display text-4xl uppercase leading-[0.9] tracking-wide text-white md:text-6xl">
+      <h2 id={id} className="mt-4 scroll-mt-24 font-display text-4xl uppercase leading-[0.9] tracking-wide text-white md:text-6xl">
         {title}
       </h2>
       <p className="drop-cap mt-6 max-w-2xl text-lg leading-relaxed text-gray-400">{blurb}</p>
@@ -545,7 +545,7 @@ function Photography() {
               They / Them, <span className="text-outline">outdoors</span>
             </>
           }
-          blurb="An afternoon outside — a model, a black THEY/THEM top, and Texas sun through the trees. No studio, no fuss: just a person, a place, and the light that was already there."
+          blurb="An afternoon outside — a model, a black THEY/THEM top, and Texas sun through the trees."
         />
         <div className="mx-auto max-w-6xl px-4 pt-12 md:px-6">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10">
@@ -671,7 +671,7 @@ function Photography() {
               Portraits, <span className="text-outline">in colour &amp; black &amp; white</span>
             </>
           }
-          blurb="A straw hat in colour and in black-and-white — the same afternoon, two ways of seeing — plus a dandelion crown, a pink dress, and the loudest laugh of the day."
+          blurb="A straw hat in colour and in black-and-white — the same afternoon, two ways of seeing. Plus a dandelion crown and a pink dress."
         />
         <div className="mx-auto max-w-6xl px-4 pt-12 md:px-6">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:gap-12">
@@ -714,7 +714,7 @@ function Photography() {
               Peekaboo, <span className="text-outline">through the leaves</span>
             </>
           }
-          blurb="Three frames, one game: a face half-hidden by ivy, ferns, and tall grass. One eye, a black mask, and the feeling of being found."
+          blurb="Three frames, one game: a face half-hidden by ivy, ferns, and tall grass."
         />
         <div className="mx-auto max-w-6xl px-4 pt-12 md:px-6">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-10">
@@ -746,12 +746,11 @@ function Photography() {
       <section aria-labelledby="series-drawn" className="mt-20 bg-[#f5f1e8] py-16 text-gray-900 md:mt-28 md:py-24">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <p className="font-serif text-lg italic text-fuchsia-700">Chapter 05 — Drawn &amp; painted</p>
-          <h2 id="series-drawn" className="mt-4 font-display text-5xl uppercase leading-[0.9] tracking-wide md:text-6xl">
+          <h2 id="series-drawn" className="mt-4 scroll-mt-24 font-display text-5xl uppercase leading-[0.9] tracking-wide md:text-6xl">
             Drawn, <span className="text-fuchsia-700">not shot.</span>
           </h2>
           <p className="drop-cap mt-6 max-w-2xl text-lg leading-relaxed text-gray-700">
-            Two works, no shutter — a pencil sketch and a digital painting. Proof the eye
-            works even without a camera: same patience, same attention to a face, just slower.
+            Two works, no shutter — a pencil sketch and a digital painting.
           </p>
           <div className="mt-12 grid gap-10 sm:grid-cols-2 md:gap-12">
             <PhotoFigure
@@ -783,7 +782,7 @@ function Photography() {
               Red scarf, <span className="text-outline">painted wall</span>
             </>
           }
-          blurb="Eleven frames, one wall, one red scarf. A model and a painted mural, shot over and over until the wall disappeared and only she was left."
+          blurb="Eleven frames, one wall, one red scarf."
         />
         <div className="mx-auto max-w-6xl px-4 pt-12 md:px-6">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10">
@@ -877,7 +876,7 @@ function Photography() {
               The drinks <span className="text-outline">list</span>
             </>
           }
-          blurb="Seven drinks, made on shift. The bar is the other half of the job — the part where the night is poured, garnished, and sent out over the pass."
+          blurb="Seven drinks, made on shift. The bar is the other half of the job."
         />
         <div className="pt-12 md:pt-16">
           <PhotoFigure
@@ -950,7 +949,7 @@ function Photography() {
               After dark, <span className="text-outline">in the city</span>
             </>
           }
-          blurb="After the dinner rush — statues, smoke, pearls, and flash. The city at night, shot the way it feels: a little theatrical, a little unreal."
+          blurb="After the dinner rush — statues, smoke, pearls, and flash."
         />
         <div className="pt-12 md:pt-16">
           <PhotoFigure
@@ -1157,7 +1156,7 @@ function Photography() {
               The quiet <span className="text-outline">after the rush</span>
             </>
           }
-          blurb="One quiet frame to close the issue. Red oak leaves, lit from behind by the setting sun — the pause at the end of a long day."
+          blurb="One quiet frame to close the issue. Red oak leaves, lit from behind."
         />
         <div className="pt-12 md:pt-16">
           <PhotoFigure

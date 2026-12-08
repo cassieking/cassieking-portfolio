@@ -21,24 +21,28 @@ const ISSUE_PHOTOS = [
     alt: 'Woman in a red headscarf in profile against a brightly painted mural wall',
     label: 'Mural — red scarf',
     note: 'Eleven portraits, one painted wall',
+    to: '/photography#series-mural',
   },
   {
     src: `${R2}/pink-cocktail.jpg`,
     alt: 'Pink cocktail with lavender sprigs and a marigold flower on a wooden table',
     label: 'Behind the bar',
     note: 'Seven drinks, made on shift',
+    to: '/photography#series-bar',
   },
   {
     src: `${R2}/milky-way.jpg`,
     alt: 'The Milky Way over a dark treeline at night',
     label: 'Night sky',
     note: 'Stars, bokeh & red light',
+    to: '/photography#series-night-sky',
   },
   {
     src: `${R2}/fifth-ave-duo-1.jpg`,
     alt: 'Two women posing at night on Fifth Avenue in front of a grand stone building',
     label: 'Fifth Avenue',
     note: 'Street, after dark',
+    to: '/photography#series-street',
   },
 ];
 
@@ -285,7 +289,7 @@ function HomePage() {
           {ISSUE_PHOTOS.map((photo, i) => (
             <Link
               key={photo.label}
-              to="/photography"
+              to={photo.to}
               className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500"
             >
               <span className="block overflow-hidden">
@@ -358,10 +362,10 @@ function HomePage() {
             className="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
           />
           <figcaption className="mt-3 border-t border-white/10 pt-3">
-            <span className="font-serif text-lg italic text-white">Daylight, dappled light, braids.</span>
+            <span className="font-serif text-lg italic text-white">Braids in the sun.</span>
             <span className="mt-1 block text-sm leading-relaxed text-gray-400">
-              Shot around San Antonio — the same eye I bring to a dining room, pointed at a person.{' '}
-              <Link to="/photography" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
+              Shot around San Antonio.{' '}
+              <Link to="/photography#series-daylight" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
                 See the photography
               </Link>
             </span>
@@ -441,8 +445,8 @@ function HomePage() {
           <figcaption className="mt-3 border-t border-white/10 pt-3">
             <span className="font-serif text-lg italic text-white">From the bar.</span>
             <span className="mt-1 block text-sm leading-relaxed text-gray-400">
-              An espresso martini, made on shift — caramel drizzle, three beans, and a perfect foam. The bar is where the night is made.{' '}
-              <Link to="/photography" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
+              Made on shift. Three beans, always.{' '}
+              <Link to="/photography#series-bar" className="font-semibold text-fuchsia-400 hover:text-fuchsia-300">
                 See the drinks
               </Link>
             </span>
