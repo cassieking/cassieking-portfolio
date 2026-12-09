@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { ArrowRight, ArrowUpRight, Camera, Check, Linkedin, Mail, MapPin, Menu } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Camera, Check, Linkedin, Mail, MapPin, Menu, Music } from 'lucide-react';
 import Photography from './Photography';
+import CassiQueen, { MOST_PLAYED, PROFILE, trackUrl } from './CassiQueen';
 import Marquee from './components/Marquee';
 
 const R2 = 'https://pub-cd4885d7b9da423ebd7a649671c5cd43.r2.dev';
 
 const PHOTOS = {
-  cover: `${R2}/mural-red-08.jpg`,
+  cover: `${R2}/cassie-hero.jpg`,
   braids: `${R2}/braids-closeup.jpg`,
   espresso: `${R2}/espresso-martini.jpg`,
   starWide: `${R2}/star-statue-wide.jpg`,
@@ -137,6 +138,7 @@ const NAV_LINKS = [
 function Nav() {
   const { pathname } = useLocation();
   const onPhotography = pathname === '/photography';
+  const onMusic = pathname === '/cassiqueenmusic';
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a10]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
@@ -150,6 +152,16 @@ function Nav() {
               {link.label}
             </Link>
           ))}
+          <Link
+            to="/cassiqueenmusic"
+            aria-current={onMusic ? 'page' : undefined}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 transition-colors ${
+              onMusic ? 'bg-pink-500 text-white' : 'bg-pink-600 text-white hover:bg-pink-500'
+            }`}
+          >
+            <Music size={16} />
+            Cassi Queen
+          </Link>
           <Link
             to="/photography"
             aria-current={onPhotography ? 'page' : undefined}
@@ -190,6 +202,16 @@ function Nav() {
                 <DropdownMenu.Separator className="my-1 h-px bg-white/10" />
                 <DropdownMenu.Item asChild>
                   <Link
+                    to="/cassiqueenmusic"
+                    aria-current={onMusic ? 'page' : undefined}
+                    className="flex cursor-pointer items-center gap-2 rounded-lg bg-pink-600 px-3 py-2.5 text-sm font-semibold text-white outline-none transition-colors focus:bg-pink-500 data-[highlighted]:bg-pink-500"
+                  >
+                    <Music size={16} />
+                    Cassi Queen
+                  </Link>
+                </DropdownMenu.Item>
+                <DropdownMenu.Item asChild>
+                  <Link
                     to="/photography"
                     aria-current={onPhotography ? 'page' : undefined}
                     className="flex cursor-pointer items-center gap-2 rounded-lg bg-fuchsia-600 px-3 py-2.5 text-sm font-semibold text-white outline-none transition-colors focus:bg-fuchsia-500 data-[highlighted]:bg-fuchsia-500"
@@ -223,18 +245,18 @@ function HomePage() {
       <header className="relative overflow-hidden">
         <img
           src={PHOTOS.cover}
-          alt="Portrait of a smiling woman in a red headscarf against a black mural painted with bright flowers"
+          alt="Cassie smiling with both hands in peace signs in a garden at sunset, wearing a grey Nintendo Osaka shirt"
           width={1320}
-          height={1760}
+          height={880}
           loading="eager"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+          className="relative aspect-[3/2] w-full object-cover object-center md:absolute md:inset-0 md:aspect-auto md:h-full md:w-full"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0a0a10] via-black/25 to-black/45"
+          className="absolute inset-0 hidden bg-gradient-to-t from-[#0a0a10] via-black/25 to-black/45 md:block"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-between px-4 pb-12 pt-10 sm:px-6 md:pb-16">
+        <div className="relative mx-auto flex max-w-6xl flex-col justify-between px-4 pb-12 pt-10 sm:px-6 md:min-h-[72svh] md:pb-16">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/80">
               <MapPin size={16} className="shrink-0 text-fuchsia-400" />
@@ -246,6 +268,13 @@ function HomePage() {
                 King<span className="text-fuchsia-500">.</span>
               </span>
             </h1>
+            <a
+              href="#music"
+              className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-pink-500/60 bg-pink-600/20 px-4 py-2 text-sm font-bold uppercase tracking-[0.15em] text-pink-200 transition-colors hover:bg-pink-600/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+            >
+              <Music size={14} />
+              Music — Cassi Queen
+            </a>
           </div>
           <div className="max-w-2xl">
             <p className="font-serif text-2xl italic leading-snug text-white md:text-3xl">
@@ -278,7 +307,8 @@ function HomePage() {
 
       {/* In this issue — the contents strip */}
       <section aria-label="In this issue" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-        <div className="flex items-baseline justify-between gap-4 border-t border-white/10 pt-6">
+        <SectionKicker label="Photography" />
+        <div className="mt-6 flex items-baseline justify-between gap-4 border-t border-white/10 pt-6">
           <h2 className="font-serif text-2xl italic text-white">In this issue</h2>
           <Link to="/photography" className="group inline-flex items-center gap-1 text-sm font-semibold text-fuchsia-400 hover:text-fuchsia-300">
             All photography
@@ -454,6 +484,87 @@ function HomePage() {
         </figure>
       </section>
 
+      {/* Music — Cassi Queen subsection */}
+      <section id="music" aria-label="Music — Cassi Queen" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-pink-400">
+              <span className="inline-block h-2 w-2 rotate-45 bg-pink-500" aria-hidden="true" />
+              Music · from the Astral Plane
+            </p>
+            <h2 className="mt-6 font-display text-4xl uppercase leading-[0.95] tracking-wide text-white md:text-5xl">
+              Cassi <span className="text-pink-500">Queen.</span>
+            </h2>
+            <p className="mt-6 font-serif text-2xl italic leading-snug text-pink-100">
+              Dreamy, pink, a little bit feral.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-gray-400">
+              Fifteen tracks as Cassi Queen — plugg&amp;B from the Astral Plane, streaming on
+              SoundCloud.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link
+                to="/cassiqueenmusic"
+                className="inline-flex items-center gap-2 rounded-lg bg-pink-600 px-7 py-4 font-semibold text-white shadow-[0_0_25px_rgba(236,72,153,0.3)] transition-colors hover:bg-pink-500"
+              >
+                <Music size={20} />
+                Listen to Cassi Queen
+                <ArrowRight size={16} />
+              </Link>
+              <a
+                href={PROFILE}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-pink-400"
+              >
+                SoundCloud
+                <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+              Most played
+            </p>
+            <ol className="mt-4">
+              {MOST_PLAYED.map((track, i) => (
+                <li key={track.slug} className="border-b border-white/10 first:border-t">
+                  <a
+                    href={trackUrl(track)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-baseline gap-4 py-5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 md:gap-6"
+                  >
+                    <span className="w-8 shrink-0 font-serif text-xl italic text-pink-400" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-lg font-semibold leading-snug text-gray-100 group-hover:text-pink-300">
+                        {track.title}
+                      </span>
+                      {track.credit && (
+                        <span className="mt-0.5 block text-sm leading-relaxed text-gray-500">{track.credit}</span>
+                      )}
+                    </span>
+                    <span className="hidden shrink-0 text-sm text-gray-500 sm:block">
+                      {track.plays.toLocaleString('en-US')} plays
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm leading-relaxed text-gray-500">
+              Two of these are with Lil Gohan — and a{' '}
+              <Link to="/cassiqueenmusic" className="font-semibold text-pink-400 hover:text-pink-300">
+                full page of all 15 tracks
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+
       {/* Photo break — after dark */}
       <section aria-label="Photography: after dark" className="relative overflow-hidden">
         <img
@@ -597,6 +708,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/photography" element={<Photography />} />
+          <Route path="/cassiqueenmusic" element={<CassiQueen />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
@@ -606,6 +718,12 @@ function App() {
         </p>
         <p className="mt-3">&copy; {new Date().getFullYear()} Cassie King. All Rights Reserved.</p>
         <p className="mt-1">San Antonio, Texas · cassieking.org</p>
+        <p className="mt-3">
+          Also making music as{' '}
+          <Link to="/cassiqueenmusic" className="font-semibold text-pink-400 hover:text-pink-300">
+            Cassi Queen
+          </Link>
+        </p>
       </footer>
     </div>
   );
