@@ -71,9 +71,8 @@ const JOBS: Job[] = [
   {
     employer: 'Fogo de Chao',
     role: 'Server Trainer & Bartender',
-    dates: 'Nov 2025 – Present',
+    dates: 'Nov 2025 – Aug 2026',
     year: '2025',
-    current: true,
     bullets: [
       'Direct daily floor operations and team workflow in a high-end Brazilian steakhouse, ensuring seamless execution during peak volume.',
       'Lead comprehensive onboarding and training programs for new staff, elevating service consistency and operational standards.',
